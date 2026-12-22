@@ -1,0 +1,82 @@
+/* Covers the whole window, including any header or footer from the root layout. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  background: #43142c;
+  color-scheme: light;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.shout,
+.greet {
+  position: absolute;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-shrikhand), "Cooper Black", Georgia, serif;
+  font-weight: 400;
+  color: #fff6e3;
+  opacity: 0;
+  pointer-events: none;
+}
+.shout {
+  left: 0;
+  right: 0;
+  top: 4vh;
+  font-size: clamp(46px, min(10vw, 15vh), 124px);
+  line-height: 1;
+  text-shadow:
+    0 0.055em 0 #b81d2c,
+    0 0.1em 0 #7d1020;
+}
+.greet {
+  left: 4vw;
+  right: 4vw;
+  top: 4vh;
+  text-wrap: balance;
+  font-size: clamp(30px, min(3.9vw, 7.5vh), 64px);
+  line-height: 1.1;
+  text-shadow:
+    0 0.05em 0 #b81d2c,
+    0 0.09em 0 #7d1020;
+}
+.greet span {
+  display: block;
+}
+.greet span + span {
+  color: #ffd257;
+  font-size: 1.2em;
+  margin-top: 0.12em;
+}
+.controls {
+  position: absolute;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 8px;
+}
+.controls button {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: #43142c;
+  color: #fff6e3;
+  font:
+    600 16px/1 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.controls button:hover {
+  background: #b81d2c;
+}
+.controls button:focus-visible {
+  outline: 3px solid #ffd257;
+  outline-offset: 2px;
+}
